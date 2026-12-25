@@ -241,6 +241,9 @@ export class GemVersion {
     }
 
     this.version = String(version).trim().replace('-', '.pre.');
+    if (this.version === '') {
+      this.version = '0';
+    }
   }
 
   // -----------------------------
@@ -377,6 +380,19 @@ export class GemVersion {
       .map((s) => (/^\d+$/.test(s) ? Number(s) : s));
   }
 
+  // RubyGems compares canonical segments: trailing zero segments in the
+  // numeric prefix before the first string segment are dropped.
+  getCanonicalSegments(): Array<string | number> {
+    const segments = this.getSegments();
+    const firstString = segments.findIndex((s) => typeof s === 'string');
+    const splitAt = firstString === -1 ? segments.length : firstString;
+    const numeric = segments.slice(0, splitAt);
+    while (numeric.length > 0 && numeric[numeric.length - 1] === 0) {
+      numeric.pop();
+    }
+    return [...numeric, ...segments.slice(splitAt)];
+  }
+
   // -----------------------------
   // A recommended version for use with a ~> Requirement.
 
@@ -406,8 +422,8 @@ export class GemVersion {
       return 0;
     }
 
-    const lhsegments = this.getSegments();
-    const rhsegments = other.getSegments();
+    const lhsegments = this.getCanonicalSegments();
+    const rhsegments = other.getCanonicalSegments();
 
     const lhsize = lhsegments.length;
     const rhsize = rhsegments.length;
