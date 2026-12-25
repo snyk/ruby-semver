@@ -21,6 +21,8 @@ describe('test valid', () => {
     // expect(valid()).toBe(null); not valid with typescript
     expect(valid('1.13.10-x86_64-darwin')).toBe('1.13.10-x86_64-darwin');
     expect(valid('1.13.10-java')).toBe('1.13.10-java');
+    expect(valid('   ')).toBe('0');
+    expect(valid(' ')).toBe('0');
   });
 
   it('valid(v) with platform qualifiers containing underscores (OSM-3773)', () => {
