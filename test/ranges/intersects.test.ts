@@ -89,5 +89,11 @@ describe('test intersects', () => {
     expect(testIntersects('<1.0.0, >=2.0.0', '2.1.0')).toBeFalsy();
     expect(testIntersects('>=1.0.0', '<=1.0.0')).toBeTruthy();
     expect(testIntersects('>1.0.0, <1.0.0', '<=0.0.0')).toBeFalsy();
+
+    expect(testIntersects('!= 3.5.0', '!= 3.5.0')).toBeTruthy();
+    expect(testIntersects('!= 3.5.0', '!= 3.5.1')).toBeTruthy();
+    expect(
+      testIntersects('>= 0, != 3.5.0', '!= 3.5.1'),
+    ).toBeTruthy();
   })
 });

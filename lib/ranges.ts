@@ -96,6 +96,12 @@ function intersects(r1: string, r2: string): boolean {
   try {
     const range1 = _expandTildes(_createRequirement(r1));
     const range2 = _expandTildes(_createRequirement(r2));
+    // A finite list of '!=' exclusions always leaves a version satisfying both.
+    const hasBounds = (range) =>
+      range.requirements.some(([op]) => op !== '!=');
+    if (!hasBounds(range1) && !hasBounds(range2)) {
+      return true;
+    }
     return (
       intersectLeftRight(range1, range2) || intersectLeftRight(range2, range1)
     );
