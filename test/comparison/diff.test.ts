@@ -44,6 +44,12 @@ describe('test diff', () => {
     expect(diff('1.1.0-x86_64-linux', '1.0.0-java')).toBe('minor');
   });
 
+  it('diff(v1, v2): omitted trailing zero segments count as 0', () => {
+    expect(diff('1.1.rc.8', '1.1.0')).toBe('prerelease');
+    expect(diff('3.0.pre', '3.0.0.beta')).toBe('prerelease');
+    expect(diff('1', '1.0.1')).toBe('patch');
+  });
+
   it('diff(v1, v2): patch versions', () => {
     expect(diff('1.1.2', '1.1.3')).toBe('patch');
     expect(diff('1.1.2', '1.1.2.1')).toBe('patch');
