@@ -96,7 +96,7 @@ function diff(v1: MaybeGemVersion, v2: MaybeGemVersion): string | null {
     })
     .sort((a, b) => b.length - a.length);
 
-  const diffPosition = segments[0].findIndex((v, i) => v !== segments[1][i]);
+  const diffPosition = segments[0].findIndex((v, i) => v !== (segments[1][i] ?? 0));
 
   if (diffPosition === -1 && hasPrerelease) {
     return 'prerelease';
